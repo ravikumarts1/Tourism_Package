@@ -7,6 +7,8 @@ df = pd.read_csv("tourism_project/data/tourism.csv")
 df.drop(columns=["Unnamed: 0", "CustomerID"], inplace=True, errors="ignore")
 # converting unmarried as Single
 df["MaritalStatus"] = df["MaritalStatus"].replace("Unmarried", "Single")
+# Standardize inconsistent category labels
+df["Gender"] = df["Gender"].replace("Fe Male", "Female")
 
 # NOTE: Categorical columns (like TypeofContact, Occupation, Gender,
 # ProductPitched, MaritalStatus, Designation) are raw strings.
